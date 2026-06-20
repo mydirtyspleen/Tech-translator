@@ -1,0 +1,7 @@
+{
+  "files": [
+    "schema.sql",
+    "app.py",
+    "dashboard.html"
+  ]
+}

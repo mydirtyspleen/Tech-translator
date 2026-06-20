@@ -1,0 +1,15 @@
+kind = "api"
+previewPath = "/api/docs"
+title = "ATOM_PLATFORM"
+version = "1.0.0"
+
+[[services]]
+localPort = 3000
+name = "ATOM_PLATFORM API"
+paths = ["/api", "/ws"]
+
+[services.development]
+run = "python3 artifacts/atom-platform/main.py"
+
+[services.production.health.startup]
+path = "/api/healthz"

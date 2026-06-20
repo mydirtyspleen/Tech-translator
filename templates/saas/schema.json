@@ -1,0 +1,25 @@
+{
+  "name": "SaaS Starter",
+  "version": "1.0.0",
+  "files": [
+    "package.json",
+    "index.html",
+    "vite.config.ts",
+    "tailwind.config.js",
+    "postcss.config.js",
+    "src/index.css",
+    "src/main.tsx",
+    "src/App.tsx",
+    "README.md"
+  ],
+  "entrypoint": "src/main.tsx",
+  "runtime": "node",
+  "framework": "react",
+  "bundler": "vite",
+  "styling": "tailwind",
+  "deployTarget": "static",
+  "startCommand": "npm run dev",
+  "buildCommand": "npm run build",
+  "requiredEnvVars": [],
+  "description": "A production-ready React + Vite + Tailwind SaaS starter with routing, auth placeholder, and billing CTA."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Inventory Database Schema",
+  "version": "1.0.0",
+  "fields": [
+    { "name": "id", "type": "string", "key": "primary" },
+    { "name": "sku", "type": "string", "indexed": true },
+    { "name": "title", "type": "string", "required": true },
+    { "name": "description", "type": "text" },
+    { "name": "quantity", "type": "integer", "default": 0 },
+    { "name": "price", "type": "decimal", "precision": 10, "scale": 2 },
+    { "name": "warehouse_location", "type": "string" },
+    { "name": "last_replenished", "type": "timestamp" }
+  ],
+  "indexes": ["sku", "warehouse_location"],
+  "relational_mappings": []
+}

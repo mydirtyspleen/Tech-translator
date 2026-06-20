@@ -1,0 +1,72 @@
+[
+  {
+    "id": "schema-inventory-v1",
+    "category": "schemas",
+    "name": "Inventory Database Schema",
+    "tags": ["inventory", "database", "schema"],
+    "version": "1.0.0",
+    "created_at": "2026-06-19T10:00:00Z",
+    "updated_at": "2026-06-19T10:00:00Z",
+    "file_path": "/knowledge/schemas/schema-inventory-v1.json"
+  },
+  {
+    "id": "schema-crm-v1",
+    "category": "schemas",
+    "name": "CRM Leads Schema",
+    "tags": ["crm", "database", "leads"],
+    "version": "1.0.0",
+    "created_at": "2026-06-19T10:00:00Z",
+    "updated_at": "2026-06-19T10:00:00Z",
+    "file_path": "/knowledge/schemas/schema-crm-v1.json"
+  },
+  {
+    "id": "pattern-rest-api-v1",
+    "category": "patterns",
+    "name": "REST API Path Matcher",
+    "tags": ["regex", "routing", "api"],
+    "version": "1.1.0",
+    "created_at": "2026-06-19T10:05:00Z",
+    "updated_at": "2026-06-19T10:05:00Z",
+    "file_path": "/knowledge/patterns/pattern-rest-api-v1.json"
+  },
+  {
+    "id": "prompt-code-gen-v1",
+    "category": "prompts",
+    "name": "Module Generation Prompt",
+    "tags": ["llm", "generator", "prompt"],
+    "version": "2.0.0",
+    "created_at": "2026-06-19T10:10:00Z",
+    "updated_at": "2026-06-19T10:10:00Z",
+    "file_path": "/knowledge/prompts/prompt-code-gen-v1.txt"
+  },
+  {
+    "id": "template-saas-starter-v1",
+    "category": "templates",
+    "name": "SaaS Starter Template",
+    "tags": ["saas", "react", "express"],
+    "version": "1.0.0",
+    "created_at": "2026-06-19T10:12:00Z",
+    "updated_at": "2026-06-19T10:12:00Z",
+    "file_path": "/knowledge/templates/template-saas-starter-v1.json"
+  },
+  {
+    "id": "workflow-ci-cd-v1",
+    "category": "workflows",
+    "name": "Automated Build and Validate Pipeline",
+    "tags": ["ci-cd", "workflow", "automation"],
+    "version": "1.0.0",
+    "created_at": "2026-06-19T10:15:00Z",
+    "updated_at": "2026-06-19T10:15:00Z",
+    "file_path": "/knowledge/workflows/workflow-ci-cd-v1.json"
+  },
+  {
+    "id": "connector-stripe-v1",
+    "category": "connectors",
+    "name": "Stripe Payments Gateway",
+    "tags": ["stripe", "payment", "connector"],
+    "version": "1.3.0",
+    "created_at": "2026-06-19T10:18:00Z",
+    "updated_at": "2026-06-19T10:18:00Z",
+    "file_path": "/knowledge/connectors/connector-stripe-v1.json"
+  }
+]

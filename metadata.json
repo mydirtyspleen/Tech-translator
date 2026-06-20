@@ -1,0 +1,5 @@
+{
+  "name": "TECH_TRANSLATOR_IDE",
+  "description": "A modular developer platform that translates human ideas into structured code using semantic analysis and regex pattern detection, featuring a Knowledge Dashboard for AI capabilities and tool enhancements.",
+  "requestFramePermissions": []
+}

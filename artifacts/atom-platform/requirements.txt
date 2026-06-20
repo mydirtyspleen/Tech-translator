@@ -1,0 +1,16 @@
+# ATOM_PLATFORM runtime dependencies
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+networkx>=3.3
+watchdog>=4.0.0
+rich>=13.7.0
+click>=8.1.7
+
+# Export formats
+lxml>=5.2.0
+
+# Testing
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0

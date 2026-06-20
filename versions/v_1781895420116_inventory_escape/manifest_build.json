@@ -1,0 +1,20 @@
+{
+  "versionId": "v_1781895420116_inventory_escape",
+  "productType": "Inventory Escape",
+  "compiledAt": 1781895420116,
+  "files": [
+    {
+      "path": "versions/v_1781895420116_inventory_escape/schema.sql",
+      "size": 450
+    },
+    {
+      "path": "versions/v_1781895420116_inventory_escape/app.py",
+      "size": 627
+    },
+    {
+      "path": "versions/v_1781895420116_inventory_escape/dashboard.html",
+      "size": 243
+    }
+  ],
+  "summary": "Inventory control dashboard compilation..."
+}

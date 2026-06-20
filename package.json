@@ -1,0 +1,43 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
+    "build": "vite build"
+  },
+  "private": true,
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "form-data": "^4.0.6",
+    "node-fetch": "^3.3.2",
+    "prettier": "^3.8.3",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "@google/genai": "^2.9.0",
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/adm-zip": "^0.5.8",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "adm-zip": "^0.5.17",
+    "archiver": "^8.0.0",
+    "clsx": "^2.1.1",
+    "express": "^5.2.1",
+    "framer-motion": "^12.40.0",
+    "glob": "^13.0.6",
+    "lucide-react": "^1.21.0",
+    "motion": "^12.40.0",
+    "multer": "^2.2.0",
+    "proper-lockfile": "^4.1.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.1",
+    "tsx": "^4.22.4",
+    "wouter": "^3.10.0"
+  }
+}

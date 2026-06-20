@@ -1,0 +1,6 @@
+{
+  "name": "REST API Path Matcher",
+  "expression": "^/api/v[0-9]+/[a-zA-Z0-9_-]+$",
+  "example": "/api/v1/inventory",
+  "useCase": "Route matching and extraction for versioned microservices API gateways."
+}

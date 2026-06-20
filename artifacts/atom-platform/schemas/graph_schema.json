@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ATOM_PLATFORM Graph Export Schema",
+  "type": "object",
+  "required": ["meta", "nodes", "edges"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["scan_id", "node_count", "edge_count"],
+      "properties": {
+        "scan_id": { "type": "string" },
+        "scan_root": { "type": "string" },
+        "node_count": { "type": "integer" },
+        "edge_count": { "type": "integer" },
+        "file_count": { "type": "integer" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "label", "kind", "file_path", "language", "semantic_role"],
+        "properties": {
+          "node_id": { "type": "string" },
+          "label": { "type": "string" },
+          "kind": { "type": "string", "enum": ["module", "class", "function", "method", "import", "variable"] },
+          "file_path": { "type": "string" },
+          "language": { "type": "string" },
+          "semantic_role": { "type": "string" },
+          "traits": { "type": "array", "items": { "type": "string" } },
+          "importance_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "risk_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "centrality": { "type": "number" },
+          "instability": { "type": "number" },
+          "coupling": { "type": "number" },
+          "line_count": { "type": "integer" },
+          "explainability": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rule_id": { "type": "string" },
+                "description": { "type": "string" },
+                "evidence": { "type": "array", "items": { "type": "string" } },
+                "heuristic": { "type": "string" },
+                "confidence": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "target_id", "relation"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "target_id": { "type": "string" },
+          "relation": { "type": "string", "enum": ["IMPORTS", "INHERITS", "CALLS"] },
+          "weight": { "type": "number" }
+        }
+      }
+    }
+  }
+}

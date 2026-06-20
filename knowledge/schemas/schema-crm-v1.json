@@ -1,0 +1,16 @@
+{
+  "name": "CRM Leads Schema",
+  "version": "1.0.0",
+  "fields": [
+    { "name": "id", "type": "string", "key": "primary" },
+    { "name": "source", "type": "string" },
+    { "name": "status", "type": "enum", "options": ["new", "contacted", "qualified", "closed_won", "closed_lost"] },
+    { "name": "company_name", "type": "string", "required": true },
+    { "name": "contact_name", "type": "string", "required": true },
+    { "name": "email", "type": "string", "unique": true },
+    { "name": "phone", "type": "string" },
+    { "name": "revenue_potential", "type": "decimal", "precision": 12, "scale": 2 }
+  ],
+  "indexes": ["email", "status"],
+  "relational_mappings": []
+}

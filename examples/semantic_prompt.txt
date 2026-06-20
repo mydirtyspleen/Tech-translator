@@ -1,0 +1,10 @@
+# Example Semantic Prompt
+"Create a modular API for a library management system with endpoints for books, users, and loans. Include JWT authentication and a PostgreSQL database."
+
+# Expected Translation
+{
+  "intent": "create_api",
+  "agents": ["semantic", "regex"],
+  "actions": ["generate_endpoint", "setup_auth"],
+  "result": "node_express_api"
+}

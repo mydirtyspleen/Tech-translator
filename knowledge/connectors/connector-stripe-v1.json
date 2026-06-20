@@ -1,0 +1,16 @@
+{
+  "connectorName": "Stripe Payments Gateway",
+  "supportedMethods": ["charges", "customers", "payment_intents", "refunds", "subscriptions"],
+  "auth": {
+    "type": "bearer",
+    "placeholder": "sk_live_..."
+  },
+  "endpoints": {
+    "create_payment": "https://api.stripe.com/v1/payment_intents",
+    "create_customer": "https://api.stripe.com/v1/customers"
+  },
+  "webhooks": [
+    { "event": "payment_intent.succeeded", "handler": "onPaymentSuccess" },
+    { "event": "customer.subscription.deleted", "handler": "onSubscriptionEnded" }
+  ]
+}

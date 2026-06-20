@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "scan_id": "3f28ef7c",
+    "scan_root": "/app/applet/uploads/test_proj",
+    "node_count": 1,
+    "edge_count": 0,
+    "file_count": 1
+  },
+  "metrics": {
+    "density": 0,
+    "node_count": 1,
+    "edge_count": 0,
+    "avg_pagerank": 0.0,
+    "connected_components": 1,
+    "avg_importance": 0.5,
+    "max_importance": 0.5,
+    "avg_risk": 0.5,
+    "max_risk": 0.5,
+    "role_distribution": {
+      "TESTING": 1
+    },
+    "trait_distribution": {},
+    "top_important_nodes": [
+      "41db2ff3b922"
+    ],
+    "top_risk_nodes": [
+      "41db2ff3b922"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "41db2ff3b922",
+      "label": "hi.py",
+      "kind": "module",
+      "file_path": "/app/applet/uploads/test_proj/hi.py",
+      "language": "python",
+      "semantic_role": "TESTING",
+      "traits": [],
+      "imports": [],
+      "classes": [],
+      "functions": [
+        "hi"
+      ],
+      "line_count": 2,
+      "importance_score": 0.5,
+      "risk_score": 0.5,
+      "centrality": 0.0,
+      "instability": 0.0,
+      "coupling": 0.0,
+      "explainability": [
+        {
+          "rule_id": "path_test",
+          "description": "Test file path pattern",
+          "evidence": [
+            "test_"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        }
+      ],
+      "metadata": {}
+    }
+  ],
+  "edges": []
+}

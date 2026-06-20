@@ -1,0 +1,1033 @@
+{
+  "meta": {
+    "scan_id": "f6d96120",
+    "scan_root": "demo/sample_repo",
+    "node_count": 10,
+    "edge_count": 26,
+    "file_count": 10
+  },
+  "metrics": {
+    "density": 0.1556,
+    "node_count": 10,
+    "edge_count": 14,
+    "avg_pagerank": 0.1,
+    "connected_components": 2,
+    "avg_importance": 0.4207,
+    "max_importance": 1.0,
+    "avg_risk": 0.4267,
+    "max_risk": 1.0,
+    "role_distribution": {
+      "API_LAYER": 2,
+      "DATA_MODEL": 4,
+      "INFRASTRUCTURE": 1,
+      "GRAPH_ENGINE": 1,
+      "SERVICE_LAYER": 1,
+      "TESTING": 1
+    },
+    "trait_distribution": {
+      "HTTP_EXPOSED": 2,
+      "ASYNC": 4,
+      "STRONGLY_TYPED": 4,
+      "GRAPH_CAPABLE": 1,
+      "IO_HEAVY": 1,
+      "EVENT_DRIVEN": 1,
+      "CACHE_AWARE": 1
+    },
+    "top_important_nodes": [
+      "9392dd0af712",
+      "0e0ecb963387",
+      "5d56ab4be69b",
+      "88122c9e99d1",
+      "31243eed3f0d"
+    ],
+    "top_risk_nodes": [
+      "5113c8aa7c95",
+      "0e0ecb963387",
+      "5d56ab4be69b",
+      "3c471d552057",
+      "e5ea9e1a7cc2"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "5113c8aa7c95",
+      "label": "app.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/api/app.py",
+      "language": "python",
+      "semantic_role": "API_LAYER",
+      "traits": [
+        "HTTP_EXPOSED",
+        "ASYNC"
+      ],
+      "imports": [
+        "fastapi",
+        "api.routes.users",
+        "core.config"
+      ],
+      "classes": [],
+      "functions": [
+        "health"
+      ],
+      "line_count": 11,
+      "importance_score": 0.4248,
+      "risk_score": 1.0,
+      "centrality": 0.05,
+      "instability": 1.0,
+      "coupling": 0.3333,
+      "explainability": [
+        {
+          "rule_id": "path_api",
+          "description": "API route path pattern",
+          "evidence": [
+            "api/",
+            "/api/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_api_framework",
+          "description": "API framework import detected",
+          "evidence": [
+            "fastapi"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "decorator_api",
+          "description": "API route decorator detected",
+          "evidence": [
+            "app.get('/healthz')"
+          ],
+          "heuristic": "decorator_pattern_match",
+          "confidence": 1.2
+        },
+        {
+          "rule_id": "async_functions",
+          "description": "Module contains async functions",
+          "evidence": [
+            "async def detected"
+          ],
+          "heuristic": "structural_signal",
+          "confidence": 0.3
+        },
+        {
+          "rule_id": "trait::HTTP_EXPOSED::import_http_framework",
+          "description": "HTTP framework import",
+          "evidence": [
+            "fastapi"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::HTTP_EXPOSED::decorator_http",
+          "description": "HTTP route decorator found",
+          "evidence": [
+            "app.get('/healthz')"
+          ],
+          "heuristic": "decorator_pattern",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::ASYNC::async_functions",
+          "description": "1 async function(s) detected",
+          "evidence": [
+            "health"
+          ],
+          "heuristic": "structural_async",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "0e0ecb963387",
+      "label": "users.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/api/routes/users.py",
+      "language": "python",
+      "semantic_role": "API_LAYER",
+      "traits": [
+        "HTTP_EXPOSED",
+        "ASYNC"
+      ],
+      "imports": [
+        "fastapi",
+        "typing",
+        "models.user",
+        "services.user_service"
+      ],
+      "classes": [],
+      "functions": [
+        "list_users",
+        "create_user",
+        "get_user",
+        "delete_user"
+      ],
+      "line_count": 28,
+      "importance_score": 0.6815,
+      "risk_score": 0.8832,
+      "centrality": 0.0847,
+      "instability": 0.75,
+      "coupling": 0.4444,
+      "explainability": [
+        {
+          "rule_id": "path_api",
+          "description": "API route path pattern",
+          "evidence": [
+            "api/",
+            "/api/",
+            "routes/",
+            "/routes/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_api_framework",
+          "description": "API framework import detected",
+          "evidence": [
+            "fastapi"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "decorator_api",
+          "description": "API route decorator detected",
+          "evidence": [
+            "router.delete('/{user_id}', status_code=204)",
+            "router.get('/', response_model=List[User])",
+            "router.get('/{user_id}', response_model=User)",
+            "router.post('/', response_model=User, status_code=201)"
+          ],
+          "heuristic": "decorator_pattern_match",
+          "confidence": 1.2
+        },
+        {
+          "rule_id": "async_functions",
+          "description": "Module contains async functions",
+          "evidence": [
+            "async def detected"
+          ],
+          "heuristic": "structural_signal",
+          "confidence": 0.3
+        },
+        {
+          "rule_id": "trait::HTTP_EXPOSED::import_http_framework",
+          "description": "HTTP framework import",
+          "evidence": [
+            "fastapi"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::HTTP_EXPOSED::decorator_http",
+          "description": "HTTP route decorator found",
+          "evidence": [
+            "router.post('/', response_model=user, status_code=201)",
+            "router.get('/', response_model=list[user])",
+            "router.delete('/{user_id}', status_code=204)",
+            "router.get('/{user_id}', response_model=user)"
+          ],
+          "heuristic": "decorator_pattern",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::ASYNC::async_functions",
+          "description": "4 async function(s) detected",
+          "evidence": [
+            "list_users",
+            "create_user",
+            "get_user",
+            "delete_user"
+          ],
+          "heuristic": "structural_async",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "0049aa7ae92d",
+      "label": "config.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/core/config.py",
+      "language": "python",
+      "semantic_role": "DATA_MODEL",
+      "traits": [],
+      "imports": [
+        "pydantic"
+      ],
+      "classes": [
+        "Settings",
+        "Config"
+      ],
+      "functions": [],
+      "line_count": 13,
+      "importance_score": 0.1468,
+      "risk_score": 0.0271,
+      "centrality": 0.0722,
+      "instability": 0.0,
+      "coupling": 0.1111,
+      "explainability": [
+        {
+          "rule_id": "import_data_model",
+          "description": "Data model/validation library import detected",
+          "evidence": [
+            "pydantic"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "path_config",
+          "description": "Configuration file path pattern",
+          "evidence": [
+            "config"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "e5ea9e1a7cc2",
+      "label": "events.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/core/events.py",
+      "language": "python",
+      "semantic_role": "INFRASTRUCTURE",
+      "traits": [
+        "STRONGLY_TYPED"
+      ],
+      "imports": [
+        "typing",
+        "collections",
+        "logging"
+      ],
+      "classes": [
+        "EventBus"
+      ],
+      "functions": [
+        "__init__",
+        "on",
+        "emit"
+      ],
+      "line_count": 20,
+      "importance_score": 0.3501,
+      "risk_score": 0.3421,
+      "centrality": 0.0965,
+      "instability": 0.3333,
+      "coupling": 0.3333,
+      "explainability": [
+        {
+          "rule_id": "import_observability",
+          "description": "Observability library import detected",
+          "evidence": [
+            "logging"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "path_event",
+          "description": "Event system path pattern",
+          "evidence": [
+            "event"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "trait::STRONGLY_TYPED::return_annotations",
+          "description": "2/3 functions have return annotations",
+          "evidence": [
+            "on",
+            "emit"
+          ],
+          "heuristic": "structural_typing",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "31243eed3f0d",
+      "label": "graph_engine.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/core/graph_engine.py",
+      "language": "python",
+      "semantic_role": "GRAPH_ENGINE",
+      "traits": [
+        "GRAPH_CAPABLE",
+        "STRONGLY_TYPED"
+      ],
+      "imports": [
+        "networkx",
+        "typing"
+      ],
+      "classes": [
+        "ArchitectureGraph"
+      ],
+      "functions": [
+        "__init__",
+        "add_node",
+        "add_edge",
+        "pagerank",
+        "centrality",
+        "density",
+        "communities"
+      ],
+      "line_count": 26,
+      "importance_score": 0.445,
+      "risk_score": 0.0,
+      "centrality": 0.05,
+      "instability": 0.0,
+      "coupling": 0.0,
+      "explainability": [
+        {
+          "rule_id": "path_graph",
+          "description": "Graph engine path pattern",
+          "evidence": [
+            "graph_"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_graph_lib",
+          "description": "Graph library import detected",
+          "evidence": [
+            "networkx"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "trait::GRAPH_CAPABLE::import_graph_lib",
+          "description": "Graph library import",
+          "evidence": [
+            "networkx"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::STRONGLY_TYPED::return_annotations",
+          "description": "6/7 functions have return annotations",
+          "evidence": [
+            "add_node",
+            "add_edge",
+            "pagerank",
+            "centrality",
+            "density"
+          ],
+          "heuristic": "structural_typing",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "9392dd0af712",
+      "label": "cache.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/infrastructure/cache.py",
+      "language": "python",
+      "semantic_role": "DATA_MODEL",
+      "traits": [
+        "IO_HEAVY",
+        "EVENT_DRIVEN",
+        "CACHE_AWARE",
+        "STRONGLY_TYPED"
+      ],
+      "imports": [
+        "redis",
+        "json",
+        "typing"
+      ],
+      "classes": [
+        "RedisCache"
+      ],
+      "functions": [
+        "__init__",
+        "get",
+        "set",
+        "delete"
+      ],
+      "line_count": 18,
+      "importance_score": 1.0,
+      "risk_score": 0.321,
+      "centrality": 0.1389,
+      "instability": 0.0,
+      "coupling": 0.4444,
+      "explainability": [
+        {
+          "rule_id": "import_database_layer",
+          "description": "Database/ORM import detected",
+          "evidence": [
+            "redis"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "path_infra",
+          "description": "Infrastructure path pattern",
+          "evidence": [
+            "infra",
+            "infrastructure/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "trait::IO_HEAVY::import_io_heavy",
+          "description": "I/O library import",
+          "evidence": [
+            "redis"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::EVENT_DRIVEN::import_event_system",
+          "description": "Event/message system import",
+          "evidence": [
+            "redis"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::CACHE_AWARE::import_cache",
+          "description": "Caching library import",
+          "evidence": [
+            "redis"
+          ],
+          "heuristic": "import_presence",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::STRONGLY_TYPED::return_annotations",
+          "description": "3/4 functions have return annotations",
+          "evidence": [
+            "get",
+            "set",
+            "delete"
+          ],
+          "heuristic": "structural_typing",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "3c471d552057",
+      "label": "project.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/models/project.py",
+      "language": "python",
+      "semantic_role": "DATA_MODEL",
+      "traits": [],
+      "imports": [
+        "pydantic",
+        "typing",
+        "models.user"
+      ],
+      "classes": [
+        "Project"
+      ],
+      "functions": [],
+      "line_count": 11,
+      "importance_score": 0.0176,
+      "risk_score": 0.6096,
+      "centrality": 0.05,
+      "instability": 1.0,
+      "coupling": 0.1111,
+      "explainability": [
+        {
+          "rule_id": "path_model",
+          "description": "Data model path pattern",
+          "evidence": [
+            "model",
+            "models/",
+            "/models/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_data_model",
+          "description": "Data model/validation library import detected",
+          "evidence": [
+            "pydantic"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "88122c9e99d1",
+      "label": "user.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/models/user.py",
+      "language": "python",
+      "semantic_role": "DATA_MODEL",
+      "traits": [],
+      "imports": [
+        "pydantic",
+        "typing",
+        "datetime"
+      ],
+      "classes": [
+        "UserBase",
+        "User",
+        "UserCreate"
+      ],
+      "functions": [],
+      "line_count": 16,
+      "importance_score": 0.5306,
+      "risk_score": 0.1743,
+      "centrality": 0.1389,
+      "instability": 0.0,
+      "coupling": 0.4444,
+      "explainability": [
+        {
+          "rule_id": "path_model",
+          "description": "Data model path pattern",
+          "evidence": [
+            "model",
+            "models/",
+            "/models/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_data_model",
+          "description": "Data model/validation library import detected",
+          "evidence": [
+            "pydantic"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "5d56ab4be69b",
+      "label": "user_service.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/services/user_service.py",
+      "language": "python",
+      "semantic_role": "SERVICE_LAYER",
+      "traits": [
+        "ASYNC",
+        "STRONGLY_TYPED"
+      ],
+      "imports": [
+        "typing",
+        "models.user",
+        "core.events"
+      ],
+      "classes": [
+        "UserService"
+      ],
+      "functions": [
+        "__init__",
+        "create_user",
+        "get_user",
+        "list_users",
+        "delete_user"
+      ],
+      "line_count": 29,
+      "importance_score": 0.611,
+      "risk_score": 0.6999,
+      "centrality": 0.1049,
+      "instability": 0.6,
+      "coupling": 0.5556,
+      "explainability": [
+        {
+          "rule_id": "path_service",
+          "description": "Service layer path pattern",
+          "evidence": [
+            "service",
+            "services/",
+            "/services/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "async_functions",
+          "description": "Module contains async functions",
+          "evidence": [
+            "async def detected"
+          ],
+          "heuristic": "structural_signal",
+          "confidence": 0.3
+        },
+        {
+          "rule_id": "trait::ASYNC::async_functions",
+          "description": "4 async function(s) detected",
+          "evidence": [
+            "create_user",
+            "get_user",
+            "list_users",
+            "delete_user"
+          ],
+          "heuristic": "structural_async",
+          "confidence": 1.0
+        },
+        {
+          "rule_id": "trait::STRONGLY_TYPED::return_annotations",
+          "description": "4/5 functions have return annotations",
+          "evidence": [
+            "create_user",
+            "get_user",
+            "list_users",
+            "delete_user"
+          ],
+          "heuristic": "structural_typing",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "node_id": "7febe097a1f3",
+      "label": "test_users.py",
+      "kind": "module",
+      "file_path": "/home/runner/workspace/artifacts/atom-platform/demo/sample_repo/tests/test_users.py",
+      "language": "python",
+      "semantic_role": "TESTING",
+      "traits": [
+        "ASYNC"
+      ],
+      "imports": [
+        "pytest",
+        "services.user_service",
+        "models.user",
+        "core.events"
+      ],
+      "classes": [],
+      "functions": [
+        "svc",
+        "test_create_user",
+        "test_list_users",
+        "test_delete_user"
+      ],
+      "line_count": 30,
+      "importance_score": 0.0,
+      "risk_score": 0.2102,
+      "centrality": 0.05,
+      "instability": 1.0,
+      "coupling": 0.3333,
+      "explainability": [
+        {
+          "rule_id": "path_test",
+          "description": "Test file path pattern",
+          "evidence": [
+            "test_",
+            "tests/",
+            "/tests/"
+          ],
+          "heuristic": "path_pattern_match",
+          "confidence": 0.6
+        },
+        {
+          "rule_id": "import_testing_framework",
+          "description": "Testing framework import detected",
+          "evidence": [
+            "pytest"
+          ],
+          "heuristic": "import_presence_match",
+          "confidence": 0.9
+        },
+        {
+          "rule_id": "async_functions",
+          "description": "Module contains async functions",
+          "evidence": [
+            "async def detected"
+          ],
+          "heuristic": "structural_signal",
+          "confidence": 0.3
+        },
+        {
+          "rule_id": "trait::ASYNC::async_functions",
+          "description": "3 async function(s) detected",
+          "evidence": [
+            "test_create_user",
+            "test_list_users",
+            "test_delete_user"
+          ],
+          "heuristic": "structural_async",
+          "confidence": 1.0
+        }
+      ],
+      "metadata": {}
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "5113c8aa7c95",
+      "target_id": "0e0ecb963387",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "api.routes.users"
+      }
+    },
+    {
+      "source_id": "5113c8aa7c95",
+      "target_id": "0049aa7ae92d",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "core.config"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "88122c9e99d1",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "models.user"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "5d56ab4be69b",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "services.user_service"
+      }
+    },
+    {
+      "source_id": "3c471d552057",
+      "target_id": "88122c9e99d1",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "models.user"
+      }
+    },
+    {
+      "source_id": "5d56ab4be69b",
+      "target_id": "88122c9e99d1",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "models.user"
+      }
+    },
+    {
+      "source_id": "5d56ab4be69b",
+      "target_id": "e5ea9e1a7cc2",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "core.events"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "services.user_service"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "88122c9e99d1",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "models.user"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "e5ea9e1a7cc2",
+      "relation": "IMPORTS",
+      "weight": 1.0,
+      "metadata": {
+        "import_module": "core.events"
+      }
+    },
+    {
+      "source_id": "5113c8aa7c95",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "health",
+        "callee": "get"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "list_users",
+        "callee": "get"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "list_users",
+        "callee": "list_users"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "create_user",
+        "callee": "create_user"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "get_user",
+        "callee": "get"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "get_user",
+        "callee": "get_user"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "delete_user",
+        "callee": "delete"
+      }
+    },
+    {
+      "source_id": "0e0ecb963387",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "delete_user",
+        "callee": "delete_user"
+      }
+    },
+    {
+      "source_id": "e5ea9e1a7cc2",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "emit",
+        "callee": "get"
+      }
+    },
+    {
+      "source_id": "5d56ab4be69b",
+      "target_id": "e5ea9e1a7cc2",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "create_user",
+        "callee": "emit"
+      }
+    },
+    {
+      "source_id": "5d56ab4be69b",
+      "target_id": "9392dd0af712",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "get_user",
+        "callee": "get"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "test_create_user",
+        "callee": "create_user"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "test_list_users",
+        "callee": "create_user"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "test_list_users",
+        "callee": "list_users"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "test_delete_user",
+        "callee": "create_user"
+      }
+    },
+    {
+      "source_id": "7febe097a1f3",
+      "target_id": "5d56ab4be69b",
+      "relation": "CALLS",
+      "weight": 0.8,
+      "metadata": {
+        "function": "test_delete_user",
+        "callee": "delete_user"
+      }
+    }
+  ]
+}

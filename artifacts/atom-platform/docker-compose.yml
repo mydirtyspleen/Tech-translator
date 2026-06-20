@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  atom-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: atom-platform:latest
+    container_name: atom_platform_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./atom_output:/app/atom_output
+      - ./.atom_cache:/app/.atom_cache
+      - ${SCAN_TARGET:-./demo/sample_repo}:/scan_target:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ATOM_OUTPUT_DIR=/app/atom_output
+      - ATOM_CACHE_DIR=/app/.atom_cache
+      - ATOM_LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/healthz')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  atom_output:
+  atom_cache:

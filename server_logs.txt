@@ -1,0 +1,2 @@
+WebSocket server error: Port 24678 is already in use
+TECH_TRANSLATOR_IDE Server running on http://localhost:3000
